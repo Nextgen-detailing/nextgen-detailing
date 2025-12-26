@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Auto Detailing | Professional Car Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --metal-gradient: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 50%, #475569 100%);
+            --gold-metal: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #b45309 100%);
+            --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #020617;
+            color: #f1f5f9;
+        }
+
+        .glass-nav {
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(2, 6, 23, 0.6), rgba(2, 6, 23, 0.85)), 
+                        url('https://images.unsplash.com/photo-1605515298946-d062f2e9da53?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .metallic-text {
+            background: var(--metal-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .gold-text {
+            background: var(--gold-metal);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .insta-btn {
+            background: var(--insta-gradient);
+            transition: all 0.3s ease;
+        }
+
+        .insta-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(220, 39, 67, 0.3);
+        }
+
+        .service-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .service-card:hover {
+            border-color: #94a3b8;
+            transform: translateY(-8px);
+        }
+
+        .tier-label {
+            background: var(--metal-gradient);
+            color: #020617;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 10px;
+            border-radius: 99px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-metallic {
+            background: var(--metal-gradient);
+            color: #020617;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(148, 163, 184, 0.3);
+        }
+
+        .modal-overlay {
+            background: rgba(2, 6, 23, 0.95);
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .price-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal-overlay fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 p-8 rounded-[2.5rem] max-w-sm w-full text-center shadow-2xl">
+            <h3 class="text-2xl metallic-text mb-6">Book Professional Detail</h3>
+            <div class="space-y-4 mb-8">
+                <div class="p-5 bg-black/40 rounded-2xl border border-white/5">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-1">Direct Line</p>
+                    <p class="text-xl font-bold text-white">610-724-4026</p>
+                </div>
+                <div class="p-5 bg-black/40 rounded-2xl border border-white/5">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-1">Corporate Email</p>
+                    <p class="text-sm font-bold text-white">nextgendetailing3@yahoo.com</p>
+                </div>
+            </div>
+            <button id="close-modal" class="w-full py-4 bg-slate-800 text-white font-bold rounded-xl border border-slate-600">Return</button>
+        </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="fixed w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <span class="text-2xl metallic-text tracking-tighter uppercase">NextGen <span class="text-slate-500 font-normal">Auto Detailing</span></span>
+            <div class="hidden md:flex space-x-10 text-[11px] font-bold uppercase tracking-[0.2em]">
+                <a href="#booking" class="text-slate-400 hover:text-white transition-colors">How to Book</a>
+                <a href="#services" class="text-slate-400 hover:text-white transition-colors">Bundles</a>
+                <a href="#individual-services" class="text-slate-400 hover:text-white transition-colors">Menu</a>
+                <button class="book-trigger border border-slate-700 px-5 py-2 rounded-full hover:bg-white/5 transition-all text-white">Get Quote</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="h-[95vh] flex items-center justify-center hero-bg text-center px-6">
+        <div class="max-w-5xl">
+            <div class="inline-block px-4 py-1 border border-white/20 bg-black/40 backdrop-blur-md rounded-full mb-6">
+                <span class="text-[10px] font-bold tracking-[0.3em] text-slate-200 uppercase">Premium Detailing</span>
+            </div>
+            <h1 class="text-6xl md:text-9xl font-800 metallic-text mb-8 tracking-tighter leading-none uppercase">NextGen <br>Auto Detailing</h1>
+            <p class="text-xl md:text-2xl text-slate-300 mb-12 font-semibold max-w-2xl mx-auto leading-relaxed">Professional Care. Expert Precision.</p>
+            <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                <button class="book-trigger btn-metallic px-10 py-5 rounded-2xl font-bold text-lg">Schedule Now</button>
+                <a href="#services" class="bg-slate-900/80 backdrop-blur-sm border border-slate-700 text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-slate-800 transition-all">View Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How To Book Section -->
+    <section id="booking" class="py-24 px-6 bg-slate-950 border-b border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4 uppercase tracking-tight">How To Book</h2>
+                <div class="h-1 w-20 bg-slate-700 mx-auto rounded-full mb-4"></div>
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-amber-500/10 border border-amber-500/20 rounded-full">
+                    <span class="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span>
+                    <span class="text-[10px] font-black text-amber-500 uppercase tracking-widest">Mobile Detailing Coming Soon</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12 relative">
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-slate-900 border border-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:border-slate-400 transition-all">
+                        <span class="text-2xl font-black metallic-text">1</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3 uppercase tracking-wide">Select Service</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Browse our bundles or individual services to find the perfect match for your vehicle.</p>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-slate-900 border border-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:border-slate-400 transition-all">
+                        <span class="text-2xl font-black metallic-text">2</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3 uppercase tracking-wide">Contact Us</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Click "Schedule Now" to reach out. Please <span class="text-slate-200 font-bold italic">give us a custom text message or email to confirm your booking, set time, and services wanted.</span></p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-slate-900 border border-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:border-slate-400 transition-all">
+                        <span class="text-2xl font-black metallic-text">3</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3 uppercase tracking-wide">Drop Off Info</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Please note we are currently a <span class="text-slate-200 font-bold italic underline decoration-slate-600 underline-offset-4">drop-off only service</span>. Once your appointment is secured, we will send our exact location for your visit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bundles Section -->
+    <section id="services" class="py-32 px-6 bg-slate-950">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold text-white mb-4 tracking-tight uppercase">Detailing Bundles</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Curated packages designed for total vehicle rejuvenation.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Basic Bundle -->
+                <div class="service-card p-10 rounded-[3rem] text-left">
+                    <span class="tier-label bg-slate-200 text-black mb-4 inline-block">Basic</span>
+                    <h4 class="text-2xl font-bold text-white mb-4">Express Starter</h4>
+                    <p class="text-3xl font-black metallic-text mb-6">$115</p>
+                    <ul class="text-slate-400 text-sm space-y-2 mb-8">
+                        <li>• Basic Interior Detail</li>
+                        <li>• Regular Exterior Wash</li>
+                        <li>• Ideal for routine maintenance</li>
+                    </ul>
+                    <button class="book-trigger w-full py-4 border border-slate-700 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] hover:bg-white/5 transition-all text-white">Book Now</button>
+                </div>
+                <!-- Enhanced Bundle -->
+                <div class="service-card p-10 rounded-[3rem] text-left border-slate-400">
+                    <span class="tier-label mb-4 inline-block">Enhanced</span>
+                    <h4 class="text-2xl font-bold text-white mb-4">Pro Bundle</h4>
+                    <p class="text-3xl font-black gold-text mb-6">$180</p>
+                    <ul class="text-slate-400 text-sm space-y-2 mb-8">
+                        <li>• Enhanced Interior Care</li>
+                        <li>• Regular Exterior Protection</li>
+                        <li class="font-bold text-slate-200 italic">• Headlight Lens Treatment INCLUDED</li>
+                        <li>• Deep cleaning & surface seal</li>
+                    </ul>
+                    <button class="book-trigger w-full py-4 btn-metallic rounded-2xl text-[10px] font-black uppercase tracking-[0.3em]">Book Now</button>
+                </div>
+                <!-- Ultimate Bundle -->
+                <div class="service-card p-10 rounded-[3rem] text-left bg-gradient-to-b from-slate-900 to-black border-amber-500/40 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4">
+                        <i class="fa-solid fa-crown text-amber-500 text-xl opacity-30"></i>
+                    </div>
+                    <span class="tier-label bg-amber-500 text-black mb-4 inline-block">Ultimate</span>
+                    <h4 class="text-2xl font-bold text-white mb-4">NextGen Ultimate</h4>
+                    <p class="text-3xl font-black gold-text mb-6">$275</p>
+                    <ul class="text-slate-400 text-sm space-y-3 mb-8">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-500 text-[10px]"></i> Ultimate Interior Care</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-500 text-[10px]"></i> Ultimate Exterior Protection</li>
+                        <li class="flex items-center gap-2 font-bold text-slate-200 italic"><i class="fa-solid fa-plus text-amber-500 text-[10px]"></i> Engine Bay Treatment INCLUDED</li>
+                        <li class="flex items-center gap-2 font-bold text-slate-200 italic"><i class="fa-solid fa-plus text-amber-500 text-[10px]"></i> Headlight Lens Treatment INCLUDED</li>
+                    </ul>
+                    <button class="book-trigger w-full py-4 bg-amber-500 hover:bg-amber-400 text-black rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] transition-all">Book Best Value</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Individual Services Section -->
+    <section id="individual-services" class="py-32 px-6 bg-[#030816]">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="text-4xl font-bold text-white mb-2 uppercase tracking-tighter italic">Service Menu</h2>
+                    <p class="text-slate-500 font-medium">Focused treatments for every part of your ride.</p>
+                </div>
+                <div class="flex gap-4">
+                    <div class="flex items-center gap-2 px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg">
+                        <div class="w-3 h-3 bg-white rounded-full"></div>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Sedans</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg">
+                        <div class="w-3 h-3 bg-slate-500 rounded-full"></div>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">SUVs/Trucks</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Interior Category -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="h-[1px] flex-grow bg-slate-800"></div>
+                        <h3 class="text-xs font-black metallic-text uppercase tracking-[0.4em] whitespace-nowrap">Cabin Refinement</h3>
+                        <div class="h-[1px] flex-grow bg-slate-800"></div>
+                    </div>
+
+                    <!-- Basic -->
+                    <div class="service-card p-8 rounded-[2rem] flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="flex-grow">
+                            <h4 class="text-xl font-bold text-white mb-1">Basic Interior</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">High-suction vacuum, surface steam cleaning, and glass clarity treatment.</p>
+                        </div>
+                        <div class="flex gap-2 flex-shrink-0">
+                            <div class="price-badge text-center min-w-[70px]">
+                                <p class="text-[9px] text-slate-500 font-bold uppercase">Sedan</p>
+                                <p class="text-lg font-bold text-white">$70</p>
+                            </div>
+                            <div class="price-badge text-center min-w-[70px]">
+                                <p class="text-[9px] text-slate-500 font-bold uppercase">SUV</p>
+                                <p class="text-lg font-bold text-slate-400">$90</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced -->
+                    <div class="service-card p-8 rounded-[2rem] border-slate-700/40 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl">
+                        <div class="flex-grow">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="text-xl font-bold text-white">Enhanced Interior</h4>
+                                <span class="text-[8px] bg-slate-200 text-black px-2 py-0.5 rounded font-black uppercase">Most Valued</span>
+                            </div>
+                            <p class="text-sm text-slate-500 leading-relaxed">Precision detailing of all crevices, leather hydration, and UV shielding.</p>
+                        </div>
+                        <div class="flex gap-2 flex-shrink-0">
+                            <div class="price-badge text-center min-w-[70px] border-slate-500">
+                                <p class="text-[9px] text-slate-500 font-bold uppercase">Sedan</p>
+                                <p class="text-lg font-bold text-white">$100</p>
+                            </div>
+                            <div class="price-badge text-center min-w-[70px] border-slate-500">
+                                <p class="text-[9px] text-slate-500 font-bold uppercase">SUV</p>
+                                <p class="text-lg font-bold text-slate-400">$120</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ultimate -->
+                    <div class="service-card p-8 rounded-[2rem] border-amber-900/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="flex-grow">
+                            <h4 class="text-xl font-bold text-white mb-1">Ultimate Interior</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">The pinnacle of cabin care: Includes all Basic and Enhanced treatment processes.</p>
+                        </div>
+                        <div class="flex gap-2 flex-shrink-0">
+                            <div class="price-badge text-center min-w-[70px] border-amber-600/30">
+                                <p class="text-[9px] text-amber-500 font-bold uppercase">Sedan</p>
+                                <p class="text-lg font-bold text-white">$120</p>
+                            </div>
+                            <div class="price-badge text-center min-w-[70px] border-amber-600/30">
+                                <p class="text-[9px] text-amber-500 font-bold uppercase">SUV</p>
+                                <p class="text-lg font-bold text-slate-400">$150</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exterior Category -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="h-[1px] flex-grow bg-slate-800"></div>
+                        <h3 class="text-xs font-black metallic-text uppercase tracking-[0.4em] whitespace-nowrap">Exterior Precision</h3>
+                        <div class="h-[1px] flex-grow bg-slate-800"></div>
+                    </div>
+
+                    <!-- Regular -->
+                    <div class="service-card p-8 rounded-[2rem] border-slate-700/40 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl">
+                        <div class="flex-grow">
+                            <h4 class="text-xl font-bold text-white mb-1">Regular Exterior</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Professional hand wash, deep wheel decontamination, tire dressing, and paint protection sealer.</p>
+                        </div>
+                        <div class="flex gap-2 flex-shrink-0">
+                            <div class="price-badge text-center min-w-[70px] border-slate-500">
+                                <p class="text-[9px] text-slate-500 font-bold uppercase">Sedan</p>
+                                <p class="text-lg font-bold text-white">$60</p>
+                            </div>
+                            <div class="price-badge text-center min-w-[70px] border-slate-500">
+                                <p class="text-[9px] text-slate-500 font-bold uppercase">SUV</p>
+                                <p class="text-lg font-bold text-slate-400">$70</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ultimate -->
+                    <div class="service-card p-8 rounded-[2rem] border-amber-900/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="flex-grow">
+                            <h4 class="text-xl font-bold text-white mb-1">Ultimate Exterior</h4>
+                            <p class="text-sm text-slate-500 leading-relaxed">Our top-tier exterior treatment: Includes all Regular Exterior detailing processes.</p>
+                        </div>
+                        <div class="flex gap-2 flex-shrink-0">
+                            <div class="price-badge text-center min-w-[70px] border-amber-600/30">
+                                <p class="text-[9px] text-amber-500 font-bold uppercase">Sedan</p>
+                                <p class="text-lg font-bold text-white">$90</p>
+                            </div>
+                            <div class="price-badge text-center min-w-[70px] border-amber-600/30">
+                                <p class="text-[9px] text-amber-500 font-bold uppercase">SUV</p>
+                                <p class="text-lg font-bold text-slate-400">$100</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-8 rounded-[2rem] bg-slate-900/40 border border-slate-800/50 flex items-start gap-4">
+                        <i class="fa-solid fa-circle-info text-slate-600 mt-1"></i>
+                        <p class="text-[11px] text-slate-500 leading-relaxed uppercase tracking-widest font-bold">
+                            Base rates listed. Specialty cleaning (pet hair, stains) or extra-large vehicles may require on-site estimation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Add-ons -->
+    <section id="add-ons" class="py-24 px-6 bg-slate-950 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white mb-4 uppercase tracking-widest italic">Premium add ons</h2>
+                <p class="text-slate-500 text-sm">Targeted treatments for specific vehicle needs.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="service-card p-8 rounded-[2rem] text-center border-slate-800/50 hover:border-slate-400 group">
+                    <div class="w-12 h-12 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center mx-auto mb-5 group-hover:bg-slate-800 transition-all">
+                        <i class="fa-solid fa-wind metallic-text text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2 uppercase tracking-wide">Air freshener treatment</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed mb-6">Ozone-inspired odor removal and high-end essential scent infusion.</p>
+                    <div class="inline-block px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg">
+                        <span class="text-xs font-black metallic-text">$15</span>
+                    </div>
+                </div>
+
+                <div class="service-card p-8 rounded-[2rem] text-center border-slate-800/50 hover:border-slate-400 group">
+                    <div class="w-12 h-12 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center mx-auto mb-5 group-hover:bg-slate-800 transition-all">
+                        <i class="fa-solid fa-gears metallic-text text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2 uppercase tracking-wide">Engine Bay Treatment</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed mb-6">Engine bay degreasing, steam cleaning, and component dressing.</p>
+                    <div class="inline-block px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg">
+                        <span class="text-xs font-black metallic-text">$50</span>
+                    </div>
+                </div>
+
+                <div class="service-card p-8 rounded-[2rem] text-center border-slate-800/50 hover:border-slate-400 group">
+                    <div class="w-12 h-12 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-center mx-auto mb-5 group-hover:bg-slate-800 transition-all">
+                        <i class="fa-solid fa-lightbulb metallic-text text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2 uppercase tracking-wide">Headlight restoration treatment</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed mb-6">Multi-stage oxidation removal and UV-resistant ceramic coating.</p>
+                    <div class="inline-block px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg">
+                        <span class="text-xs font-black metallic-text">$50</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black pt-24 pb-12 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+                <div class="space-y-6">
+                    <span class="text-2xl metallic-text tracking-tighter uppercase block">NextGen <br><span class="text-slate-500 font-normal">Auto Detailing</span></span>
+                    <p class="text-slate-500 text-sm leading-relaxed">Professional, precise, and passionate detailing services in Phoenixville, PA.</p>
+                </div>
+
+                <div class="space-y-6">
+                    <h4 class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-300">Contact Hub</h4>
+                    <ul class="space-y-4">
+                        <li class="group">
+                            <p class="text-[9px] text-slate-600 uppercase font-bold mb-1">Direct Line</p>
+                            <a href="tel:6107244026" class="text-white font-bold text-lg group-hover:text-slate-300 transition-colors">610-724-4026</a>
+                        </li>
+                        <li class="group">
+                            <p class="text-[9px] text-slate-600 uppercase font-bold mb-1">Email</p>
+                            <a href="mailto:nextgendetailing3@yahoo.com" class="text-slate-400 font-medium text-sm group-hover:text-white transition-colors">nextgendetailing3@yahoo.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="space-y-6">
+                    <h4 class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-300">Accepted Payments</h4>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-slate-900/50 p-3 rounded-xl border border-white/5 flex items-center gap-3">
+                            <i class="fa-solid fa-money-bill-1-wave text-emerald-500 text-sm"></i>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Cash</span>
+                        </div>
+                        <div class="bg-slate-900/50 p-3 rounded-xl border border-white/5 flex items-center gap-3">
+                            <i class="fa-brands fa-vimeo-v text-sky-400 text-sm"></i>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Venmo</span>
+                        </div>
+                        <div class="bg-slate-900/50 p-3 rounded-xl border border-white/5 flex items-center gap-3">
+                            <i class="fa-solid fa-dollar-sign text-emerald-400 text-sm"></i>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">CashApp</span>
+                        </div>
+                        <div class="bg-slate-900/50 p-3 rounded-xl border border-white/5 flex items-center gap-3">
+                            <i class="fa-solid fa-file-invoice-dollar text-slate-400 text-sm"></i>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">Check</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h4 class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-300">Social Gallery</h4>
+                    <a href="https://www.instagram.com/nextgendetailing.33/#" target="_blank" class="insta-btn block p-6 rounded-[2rem] text-center shadow-xl group">
+                        <i class="fa-brands fa-instagram text-4xl text-white mb-3 drop-shadow-lg"></i>
+                        <p class="text-white font-black text-xs uppercase tracking-[0.2em]">Follow Us</p>
+                        <p class="text-white/80 text-[10px] mt-1 font-bold tracking-widest group-hover:text-white transition-colors">@nextgendetailing.33</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <p class="text-slate-700 text-[10px] uppercase font-black tracking-[0.4em]">&copy; MMXXV NextGen Auto Detailing.</p>
+                <div class="flex space-x-6 text-[9px] font-bold uppercase tracking-widest text-slate-600">
+                    <span class="text-slate-500 italic">Phoenixville, PA</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const phoneNumber = "6107244026";
+        const isMobile = () => /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+        const handleBooking = () => {
+            if (isMobile()) {
+                window.location.href = `sms:+1${phoneNumber};?&body=Hello NextGen Auto Detailing, I'd like to request a professional quote for my vehicle.`;
+            } else {
+                document.getElementById('contact-modal').classList.add('active');
+            }
+        };
+
+        document.querySelectorAll('.book-trigger').forEach(btn => btn.addEventListener('click', handleBooking));
+        document.getElementById('close-modal').addEventListener('click', () => document.getElementById('contact-modal').classList.remove('active'));
+    </script>
+</body>
+</html>
